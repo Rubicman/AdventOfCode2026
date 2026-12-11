@@ -14,7 +14,7 @@ fun Path.test(body: (List<String>) -> Unit) = try {
 } catch (_: java.nio.file.NoSuchFileException) {
   println("Input file not found: $this. Please add it")
 } catch (e: Exception) {
-  println("Error: $e")
+  println("Error: ${e.stackTrace.joinToString("\n")}")
 }
 
 fun getDay(): String {
@@ -25,3 +25,7 @@ fun getDay(): String {
 
 fun gcd(a: Long, b: Long): Long = if (b == 0L) a else gcd(b, a % b)
 fun gcd(a: Int, b: Int): Int = if (b == 0) a else gcd(b, a % b)
+
+fun <T> List<T>.safeGet(index: Int): T? {
+  return if (index in indices) get(index) else null
+}
